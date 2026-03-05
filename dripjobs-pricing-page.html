@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DripJobs — Pricing</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #22d3a5;
+    --teal-dark: #1fbe95;
+    --teal-glow: rgba(34,211,165,0.12);
+    --bg: #0f1117;
+    --bg2: #1a1d27;
+    --bg3: #1f2333;
+    --bg4: #2a2d3a;
+    --pro-bg: linear-gradient(145deg, #0d2b23, #0f1a2e);
+    --border: #2a2d3a;
+    --border-teal: rgba(34,211,165,0.35);
+    --text: #c8cdd8;
+    --muted: #8b93a7;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); }
+
+  /* NAV */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px; border-bottom: 1px solid var(--border);
+    background: rgba(15,17,23,0.92); backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-icon { width: 32px; height: 32px; background: var(--teal); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; color: var(--bg); }
+  .nav-logo-text { font-size: 17px; font-weight: 800; color: var(--white); }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { background: var(--teal); color: var(--bg); font-weight: 700; padding: 10px 22px; border-radius: 8px; text-decoration: none; font-size: 14px; transition: all .2s; }
+  .nav-cta:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    text-align: center; padding: 80px 24px 56px;
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(34,211,165,0.1), transparent);
+  }
+  .hero-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(34px, 5vw, 54px); font-weight: 900; line-height: 1.1; letter-spacing: -1.5px; color: var(--white); margin-bottom: 16px; }
+  .hero h1 span { color: var(--teal); }
+  .hero p { font-size: 17px; color: var(--muted); max-width: 480px; margin: 0 auto 40px; line-height: 1.6; }
+
+  /* TOGGLE */
+  .toggle-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 56px; }
+  .toggle { display: flex; background: var(--bg2); border: 1px solid var(--border); border-radius: 50px; padding: 5px; gap: 4px; }
+  .tbtn { padding: 9px 22px; border-radius: 50px; border: none; cursor: pointer; font-size: 13px; font-weight: 600; font-family: 'Inter', sans-serif; transition: all .2s; background: transparent; color: var(--muted); }
+  .tbtn.active { background: var(--teal); color: var(--bg); }
+  .billing-note { font-size: 12px; color: var(--muted); min-height: 18px; }
+  .billing-note span { color: var(--teal); font-weight: 700; }
+
+  /* CARDS */
+  .cards-section { max-width: 960px; margin: 0 auto; padding: 0 24px 20px; }
+  .cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+
+  .card { border-radius: 20px; padding: 36px; position: relative; overflow: hidden; }
+  .card-starter { background: var(--bg2); border: 1px solid var(--border); }
+  .card-pro { background: var(--pro-bg); border: 1px solid var(--teal); box-shadow: 0 0 60px rgba(34,211,165,0.1); }
+  .card-pro::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--teal), transparent); }
+
+  .plan-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .card-starter .plan-label { color: var(--muted); }
+  .card-pro .plan-label { color: var(--teal); }
+  .plan-name { font-size: 25px; font-weight: 800; color: var(--white); margin-bottom: 6px; }
+  .plan-tagline { font-size: 13px; color: var(--muted); margin-bottom: 22px; line-height: 1.5; }
+
+  /* BADGE */
+  .card-badge { position: absolute; top: 20px; right: 20px; font-size: 11px; font-weight: 700; padding: 4px 14px; border-radius: 50px; letter-spacing: 1px; text-transform: uppercase; }
+  .badge-popular { background: var(--teal); color: var(--bg); }
+  .badge-deal { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; display: none; }
+  .badge-deal.show { display: block; }
+  .badge-popular.hide { display: none; }
+
+  /* PRICE */
+  .orig-price { font-size: 14px; color: #4a4d5a; text-decoration: line-through; min-height: 20px; margin-bottom: 2px; }
+  .price-row { display: flex; align-items: flex-end; gap: 3px; }
+  .price-dollar { font-size: 22px; font-weight: 700; color: var(--white); line-height: 1.6; }
+  .price-num { font-size: 52px; font-weight: 800; color: var(--white); line-height: 1; }
+  .card-pro .price-num { color: var(--teal); }
+  .price-mo { font-size: 14px; color: var(--muted); margin-bottom: 6px; line-height: 3.4; }
+  .savings-pill { display: inline-flex; align-items: center; background: #1a3a2e; color: var(--teal); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 50px; margin: 8px 0; visibility: hidden; }
+  .card-starter .savings-pill { background: #1f2b3a; }
+  .savings-pill.show { visibility: visible; }
+  .billing-total { font-size: 12px; color: var(--muted); min-height: 18px; margin-bottom: 22px; }
+  .billing-total span { color: var(--teal); font-weight: 600; }
+
+  /* CTA */
+  .plan-cta { width: 100%; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 700; font-family: 'Inter', sans-serif; cursor: pointer; border: none; margin-bottom: 8px; transition: all .2s; letter-spacing: .3px; }
+  .card-starter .plan-cta { background: var(--bg3); color: var(--white); border: 1px solid var(--border); }
+  .card-starter .plan-cta:hover { background: var(--bg4); }
+  .card-pro .plan-cta { background: var(--teal); color: var(--bg); box-shadow: 0 4px 20px rgba(34,211,165,0.3); }
+  .card-pro .plan-cta:hover { background: var(--teal-dark); transform: translateY(-1px); }
+  .trial-note { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 24px; }
+
+  /* ONBOARDING TAG ON CARD */
+  .ob-tag-inline {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px; margin-bottom: 24px;
+    font-size: 13px; color: var(--muted);
+  }
+  .card-pro .ob-tag-inline { background: rgba(34,211,165,0.07); border-color: var(--border-teal); }
+  .ob-tag-inline .ob-icon { font-size: 16px; }
+  .ob-tag-inline strong { color: var(--white); }
+  .ob-tag-inline .ob-link { color: var(--teal); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; margin-left: auto; font-size: 12px; white-space: nowrap; }
+
+  /* FEATURES */
+  .divider { height: 1px; background: var(--border); margin-bottom: 18px; }
+  .card-pro .divider { background: rgba(34,211,165,0.15); }
+  .sec-title { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .feat-list { list-style: none; margin-bottom: 16px; display: flex; flex-direction: column; gap: 9px; }
+  .feat-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text); line-height: 1.4; }
+  .feat-item.excl { color: #4a4d5a; }
+  .chk { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; font-size: 10px; font-weight: 700; }
+  .chk-s { background: #1f2b3a; color: var(--teal); }
+  .chk-p { background: #1a3a2e; color: var(--teal); }
+  .chk-x { background: #1f2030; color: #3a3d4a; }
+  .hl { font-weight: 600; color: var(--white); }
+  .card-pro .hl { color: var(--teal); }
+  .lim-badge { display: inline-block; background: #1f2b3a; color: var(--teal); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-left: 5px; letter-spacing: .3px; }
+  .users-note { font-size: 12px; color: var(--muted); text-align: center; padding: 10px; background: rgba(0,0,0,.2); border-radius: 8px; margin-top: 4px; }
+  .card-pro .users-note { background: rgba(34,211,165,0.05); color: #5a9a80; }
+
+  @keyframes fadeP { from { opacity:0; transform: translateY(-5px); } to { opacity:1; transform: translateY(0); } }
+  .panim { animation: fadeP .22s ease forwards; }
+
+  /* VALUE STRIP */
+  .value-strip {
+    max-width: 960px; margin: 20px auto 0; padding: 0 24px;
+  }
+  .value-inner {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 28px; display: flex; align-items: center; justify-content: center;
+    gap: 36px; flex-wrap: wrap;
+  }
+  .val-item { display: flex; align-items: center; gap: 10px; }
+  .val-icon { font-size: 18px; }
+  .val-text { font-size: 13px; color: var(--muted); }
+  .val-text strong { color: var(--white); }
+
+  /* ONBOARDING SECTION */
+  .ob-section { max-width: 960px; margin: 56px auto 0; padding: 0 24px 72px; }
+  .ob-header { text-align: center; margin-bottom: 36px; }
+  .ob-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
+  .ob-header h2 { font-size: clamp(22px, 3vw, 32px); font-weight: 800; color: var(--white); line-height: 1.3; margin-bottom: 10px; }
+  .ob-header h2 span { color: var(--teal); }
+  .ob-header p { font-size: 15px; color: var(--muted); max-width: 500px; margin: 0 auto; line-height: 1.6; }
+  .ob-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ob-card {
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px 24px; position: relative; transition: border-color .2s;
+  }
+  .ob-card:hover { border-color: var(--border-teal); }
+  .ob-card.pro-only { border-color: rgba(34,211,165,0.2); }
+  .ob-num { font-size: 48px; font-weight: 800; color: #1f2333; line-height: 1; margin-bottom: 10px; }
+  .ob-ico { font-size: 26px; margin-bottom: 12px; }
+  .ob-card h4 { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .ob-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .ob-session-tag { position: absolute; top: 18px; right: 18px; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 50px; letter-spacing: 1px; text-transform: uppercase; }
+  .tag-both { background: var(--bg3); color: var(--muted); }
+  .tag-pro { background: rgba(34,211,165,0.12); color: var(--teal); border: 1px solid var(--border-teal); }
+
+  /* COMPARE */
+  .cmp-section { max-width: 960px; margin: 0 auto; padding: 0 24px 72px; }
+  .sec-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); text-align: center; margin-bottom: 12px; }
+  .sec-h2 { font-size: clamp(22px, 3vw, 32px); font-weight: 800; color: var(--white); text-align: center; margin-bottom: 36px; }
+  .cmp-table { width: 100%; border-collapse: collapse; }
+  .cmp-table th { padding: 14px 20px; text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border); }
+  .cmp-table th:nth-child(2), .cmp-table th:nth-child(3) { text-align: center; }
+  .cmp-table th:nth-child(3) { color: var(--teal); }
+  .cmp-table td { padding: 13px 20px; font-size: 13px; color: var(--text); border-bottom: 1px solid var(--border); }
+  .cmp-table td:nth-child(2), .cmp-table td:nth-child(3) { text-align: center; }
+  .cmp-table tr:last-child td { border-bottom: none; }
+  .cmp-table tr:hover td { background: rgba(255,255,255,0.015); }
+  .cat-row td { background: var(--bg2); color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; padding: 9px 20px; }
+  .tc { color: var(--teal); font-size: 17px; }
+  .xc { color: #3a3d4a; font-size: 17px; }
+
+  /* FAQ */
+  .faq-section { max-width: 680px; margin: 0 auto; padding: 0 24px 80px; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q { width: 100%; text-align: left; background: none; border: none; cursor: pointer; padding: 18px 0; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 600; color: var(--white); font-family: 'Inter', sans-serif; gap: 12px; }
+  .faq-q:hover { color: var(--teal); }
+  .faq-ico { color: var(--muted); font-size: 20px; transition: transform .25s; flex-shrink: 0; }
+  .faq-a { font-size: 14px; color: var(--muted); line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .3s; }
+  .faq-item.open .faq-ico { transform: rotate(45deg); color: var(--teal); }
+  .faq-item.open .faq-a { max-height: 200px; padding-bottom: 18px; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 32px 48px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; background: #0b0d13; }
+  .foot-logo { display: flex; align-items: center; gap: 8px; }
+  .foot-logo span { font-size: 16px; font-weight: 800; color: var(--white); }
+  .foot-links { display: flex; gap: 24px; }
+  .foot-links a { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .foot-links a:hover { color: var(--white); }
+  .foot-legal { font-size: 12px; color: #3a3d4a; }
+
+  @media(max-width:768px){
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .ob-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; padding: 28px 20px; }
+    .value-inner { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">D</div>
+    <span class="nav-logo-text">DripJobs</span>
+  </a>
+  <div class="nav-links">
+    <a href="#">Features</a>
+    <a href="#">Pricing</a>
+    <a href="#">Help Center</a>
+    <a href="#">Log In</a>
+  </div>
+  <a href="#" class="nav-cta">Start Free Trial →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Simple Pricing</div>
+  <h1>Stop juggling apps.<br><span>DripJobs does the work for you.</span></h1>
+  <p>Built for painters, gutter companies, and home service contractors across 14+ trades.</p>
+
+  <div class="toggle-wrap">
+    <div class="toggle">
+      <button class="tbtn" id="btn-monthly" onclick="setBilling('monthly')">Monthly</button>
+      <button class="tbtn active" id="btn-quarterly" onclick="setBilling('quarterly')">Quarterly</button>
+      <button class="tbtn" id="btn-annual" onclick="setBilling('annual')">Annual</button>
+    </div>
+    <div class="billing-note" id="billing-note">🔥 Best value — save <span>$90/quarter on Pro</span> and <span>$27/quarter on Starter</span></div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="cards-section">
+  <div class="cards-grid">
+
+    <!-- STARTER -->
+    <div class="card card-starter">
+      <div class="plan-label">Starter</div>
+      <div class="plan-name">Run Your Business</div>
+      <div class="plan-tagline">Everything a solo contractor needs to look professional, win jobs, and stay organized.</div>
+
+      <div class="orig-price" id="s-orig">$59/mo</div>
+      <div class="price-row">
+        <span class="price-dollar">$</span>
+        <span class="price-num" id="s-price">50</span>
+      </div>
+      <div class="price-mo">/ month</div>
+      <div class="savings-pill show" id="s-pill">🎉 Save $27 every quarter</div>
+      <div class="billing-total" id="s-total">Billed as <span>$150 every 3 months</span></div>
+
+      <button class="plan-cta">Start Free 14-Day Trial</button>
+      <div class="trial-note">No credit card required · Cancel anytime</div>
+
+      <!-- ONBOARDING TAG -->
+      <div class="ob-tag-inline">
+        <span class="ob-icon">🎓</span>
+        <span><strong>1 free onboarding session</strong> included</span>
+        <a class="ob-link" href="#onboarding">See details ↓</a>
+      </div>
+
+      <div class="divider"></div>
+      <div class="sec-title">What's included</div>
+      <ul class="feat-list">
+        <li class="feat-item"><span class="chk chk-s">✓</span> Job scheduling & management</li>
+        <li class="feat-item"><span class="chk chk-s">✓</span> Basic proposals & estimates</li>
+        <li class="feat-item"><span class="chk chk-s">✓</span> Online invoicing & payments</li>
+        <li class="feat-item"><span class="chk chk-s">✓</span> ACH & card payments</li>
+        <li class="feat-item"><span class="chk chk-s">✓</span> Client portal</li>
+        <li class="feat-item"><span class="chk chk-s">✓</span> Pipeline management</li>
+        <li class="feat-item"><span class="chk chk-s">✓</span> Mobile app access</li>
+        <li class="feat-item"><span class="chk chk-s">✓</span> Drip emails <span class="lim-badge">5 included</span></li>
+      </ul>
+
+      <div class="divider"></div>
+      <div class="sec-title">Upgrade to unlock</div>
+      <ul class="feat-list">
+        <li class="feat-item excl"><span class="chk chk-x">✕</span> Full drip email library (40+)</li>
+        <li class="feat-item excl"><span class="chk chk-x">✕</span> SMS texting & drip texting</li>
+        <li class="feat-item excl"><span class="chk chk-x">✕</span> Automated appointment reminders</li>
+        <li class="feat-item excl"><span class="chk chk-x">✕</span> Automated review requests</li>
+        <li class="feat-item excl"><span class="chk chk-x">✕</span> Email blast marketing</li>
+        <li class="feat-item excl"><span class="chk chk-x">✕</span> Website lead capture form</li>
+        <li class="feat-item excl"><span class="chk chk-x">✕</span> Job costing & profit tracking</li>
+      </ul>
+      <div class="users-note">1 user included · Additional users $29/mo</div>
+    </div>
+
+    <!-- PRO -->
+    <div class="card card-pro">
+      <div class="card-badge badge-popular" id="badge-popular">Most Popular</div>
+      <div class="card-badge badge-deal" id="badge-deal">🔥 Best Deal</div>
+
+      <div class="plan-label">Pro</div>
+      <div class="plan-name">Grow On Autopilot</div>
+      <div class="plan-tagline">The full automation suite. Your business runs follow-ups, reminders & reviews — even when you're on the job.</div>
+
+      <div class="orig-price" id="p-orig">$199/mo</div>
+      <div class="price-row">
+        <span class="price-dollar">$</span>
+        <span class="price-num" id="p-price">169</span>
+      </div>
+      <div class="price-mo">/ month</div>
+      <div class="savings-pill show" id="p-pill">🎉 Save $90 every quarter</div>
+      <div class="billing-total" id="p-total">Billed as <span>$507 every 3 months</span></div>
+
+      <button class="plan-cta">Start Free 14-Day Trial →</button>
+      <div class="trial-note">No credit card required · Cancel anytime</div>
+
+      <!-- ONBOARDING TAG -->
+      <div class="ob-tag-inline">
+        <span class="ob-icon">🎓</span>
+        <span><strong>3 free onboarding sessions</strong> included</span>
+        <a class="ob-link" href="#onboarding">See details ↓</a>
+      </div>
+
+      <div class="divider"></div>
+      <div class="sec-title">Everything in Starter, plus</div>
+      <ul class="feat-list">
+        <li class="feat-item"><span class="chk chk-p">✓</span> <span class="hl">Full drip email library (40+)</span></li>
+        <li class="feat-item"><span class="chk chk-p">✓</span> <span class="hl">SMS two-way texting — included</span></li>
+        <li class="feat-item"><span class="chk chk-p">✓</span> <span class="hl">Automated drip texting</span></li>
+        <li class="feat-item"><span class="chk chk-p">✓</span> <span class="hl">Automated appointment reminders</span></li>
+        <li class="feat-item"><span class="chk chk-p">✓</span> <span class="hl">Automated review requests</span></li>
+        <li class="feat-item"><span class="chk chk-p">✓</span> <span class="hl">Website lead capture form</span></li>
+        <li class="feat-item"><span class="chk chk-p">✓</span> Email blast marketing</li>
+        <li class="feat-item"><span class="chk chk-p">✓</span> Advanced proposal templates</li>
+        <li class="feat-item"><span class="chk chk-p">✓</span> Change orders & e-signatures</li>
+        <li class="feat-item"><span class="chk chk-p">✓</span> Job costing & profit tracking</li>
+        <li class="feat-item"><span class="chk chk-p">✓</span> Reporting & insights</li>
+        <li class="feat-item"><span class="chk chk-p">✓</span> Google Calendar sync</li>
+        <li class="feat-item"><span class="chk chk-p">✓</span> Zapier integration</li>
+      </ul>
+      <div class="users-note">3 users included · Additional users $29/mo</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VALUE STRIP -->
+<div class="value-strip">
+  <div class="value-inner">
+    <div class="val-item" id="val-no-contract"><span class="val-icon">🔒</span><span class="val-text"><strong>No contracts.</strong> Cancel anytime.</span></div>
+    <div class="val-item"><span class="val-icon">🆓</span><span class="val-text"><strong>14-day free trial.</strong> No credit card.</span></div>
+    <div class="val-item"><span class="val-icon">💬</span><span class="val-text"><strong>Real support</strong> from real people.</span></div>
+    <div class="val-item"><span class="val-icon">⚡</span><span class="val-text">Up and running in <strong>under 60 minutes.</strong></span></div>
+  </div>
+</div>
+
+<!-- GROWTH -->
+<div style="max-width:960px;margin:24px auto 0;padding:0 24px;">
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:32px 40px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;">
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Growth Plan</div>
+      <div style="font-size:20px;font-weight:800;color:var(--white);margin-bottom:8px;">Scaling a larger operation?</div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.6;max-width:500px;">Custom pricing for multi-location businesses and teams with 5+ users who need dedicated support, white-glove setup, and production rates.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
+        <span style="background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:12px;font-weight:500;padding:4px 12px;border-radius:50px;">All Pro features</span>
+        <span style="background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:12px;font-weight:500;padding:4px 12px;border-radius:50px;">Production rates</span>
+        <span style="background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:12px;font-weight:500;padding:4px 12px;border-radius:50px;">5+ users</span>
+        <span style="background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:12px;font-weight:500;padding:4px 12px;border-radius:50px;">Dedicated account manager</span>
+        <span style="background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:12px;font-weight:500;padding:4px 12px;border-radius:50px;">White-glove setup</span>
+      </div>
+    </div>
+    <a href="#" style="background:var(--bg3);color:var(--white);border:1px solid var(--border);padding:13px 26px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;transition:all .2s;display:inline-block;" onmouseover="this.style.borderColor='#22d3a5';this.style.color='#22d3a5'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--white)'">Talk to Sales →</a>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<section class="ob-section" id="onboarding">
+  <div class="ob-header">
+    <div class="ob-eyebrow">Free Onboarding</div>
+    <h2>We don't just hand you the keys.<br><span>We make sure you know how to drive.</span></h2>
+    <p>Every DripJobs customer gets free live training sessions with a real person — so you're up and running fast, with confidence.</p>
+  </div>
+  <div class="ob-grid">
+    <div class="ob-card">
+      <div class="ob-num">01</div>
+      <div class="ob-ico">📱</div>
+      <div class="ob-session-tag tag-both">Starter + Pro</div>
+      <h4>Platform Walkthrough</h4>
+      <p>A live guided tour of the full platform with hands-on exercises. By the end you'll know exactly where everything is and how to use it from day one.</p>
+    </div>
+    <div class="ob-card pro-only">
+      <div class="ob-num">02</div>
+      <div class="ob-ico">⚙️</div>
+      <div class="ob-session-tag tag-pro">Pro Only</div>
+      <h4>Workflow & Automation Setup</h4>
+      <p>We go deeper — pipeline configuration, drip sequences, texting activation, and automations tailored to your business so everything runs on autopilot.</p>
+    </div>
+    <div class="ob-card pro-only">
+      <div class="ob-num">03</div>
+      <div class="ob-ico">🔗</div>
+      <div class="ob-session-tag tag-pro">Pro Only</div>
+      <h4>Integrations & Advanced Setup</h4>
+      <p>We walk you through connecting QuickBooks, importing your contacts, and syncing your calendar. Fully operational before we hang up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="cmp-section">
+  <div class="sec-eyebrow">Compare Plans</div>
+  <h2 class="sec-h2">Everything side by side</h2>
+  <table class="cmp-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Starter <span style="font-weight:400;color:var(--muted)">$59/mo</span></th>
+        <th>Pro <span style="font-weight:400">$199/mo</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="cat-row"><td colspan="3">Core Operations</td></tr>
+      <tr><td>Job scheduling & management</td><td><span class="tc">✓</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Basic proposals & e-signatures</td><td><span class="tc">✓</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Online invoicing & payments</td><td><span class="tc">✓</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Client portal</td><td><span class="tc">✓</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Pipeline management</td><td><span class="tc">✓</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Mobile app</td><td><span class="tc">✓</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Advanced proposal templates & change orders</td><td><span class="xc">✗</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Package pricing on proposals</td><td><span class="xc">✗</span></td><td><span class="tc">✓</span></td></tr>
+
+      <tr class="cat-row"><td colspan="3">Automation & Communication</td></tr>
+      <tr><td>Drip emails</td><td style="color:var(--muted);font-size:12px;">5 included</td><td><span class="tc">✓</span> 40+ full library</td></tr>
+      <tr><td>Automated drip texting</td><td><span class="xc">✗</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Two-way SMS texting (own business number)</td><td><span class="xc">✗</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Automated appointment & job reminders</td><td><span class="xc">✗</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Automated review requests</td><td><span class="xc">✗</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Email blast marketing</td><td><span class="xc">✗</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Website lead capture form</td><td><span class="xc">✗</span></td><td><span class="tc">✓</span></td></tr>
+
+      <tr class="cat-row"><td colspan="3">Reporting & Integrations</td></tr>
+      <tr><td>Basic reporting</td><td><span class="tc">✓</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Job costing & profit tracking</td><td><span class="xc">✗</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Advanced reporting & insights</td><td><span class="xc">✗</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Google Calendar sync</td><td><span class="xc">✗</span></td><td><span class="tc">✓</span></td></tr>
+      <tr><td>Zapier integration</td><td><span class="xc">✗</span></td><td><span class="tc">✓</span></td></tr>
+
+      <tr class="cat-row"><td colspan="3">Team & Onboarding</td></tr>
+      <tr><td>Users included</td><td>1 user</td><td>3 users</td></tr>
+      <tr><td>Additional users</td><td>$29/mo each</td><td>$29/mo each</td></tr>
+      <tr><td>Free onboarding sessions</td><td>1 session</td><td>3 sessions</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="sec-eyebrow" style="text-align:center;margin-bottom:12px;">FAQ</div>
+  <h2 class="sec-h2">Common questions</h2>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Is there a free trial?<span class="faq-ico">+</span></button>
+    <div class="faq-a">Yes — every plan includes a 14-day free trial with no credit card required. You get full access to your plan's features so you can experience DripJobs before committing to anything.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">What's the real difference between Starter and Pro?<span class="faq-ico">+</span></button>
+    <div class="faq-a">Starter gives you everything to run your business day-to-day — proposals, scheduling, invoicing, and pipeline management. Pro adds the full automation engine: drip emails, texting, reminders, review requests, and lead capture. If you want your follow-ups running on autopilot, that's Pro.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Is SMS texting really included in Pro?<span class="faq-ico">+</span></button>
+    <div class="faq-a">Yes — two-way SMS texting is fully included in the Pro plan at no extra charge. You get your own dedicated business phone number, A2P compliance, unlimited texting, and it's activated during your onboarding call.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">What is drip messaging?<span class="faq-ico">+</span></button>
+    <div class="faq-a">A drip is an automated follow-up message — text or email — that DripJobs sends on your behalf at the perfect moment. You get 40+ done-for-you messages out of the box, all fully editable. No competitor offers this natively — it's what makes DripJobs different.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Can I cancel anytime?<span class="faq-ico">+</span></button>
+    <div class="faq-a">Absolutely. No contracts, no cancellation fees. Cancel or change your plan anytime from your account settings.</div>
+  </div>
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">What trades does DripJobs work for?<span class="faq-ico">+</span></button>
+    <div class="faq-a">DripJobs is built for home service contractors across 14+ trades — painters, gutter companies, epoxy contractors, pressure washers, roofers, landscapers, and more. The majority of our 2,300+ customers are painting contractors.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">
+    <div class="nav-logo-icon">D</div>
+    <span>DripJobs</span>
+  </div>
+  <div class="foot-links">
+    <a href="#">Features</a>
+    <a href="#">Help Center</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy</a>
+  </div>
+  <div class="foot-legal">© 2025 DripJobs Inc. All rights reserved.</div>
+</footer>
+
+<script>
+const data = {
+  monthly: {
+    sPrice:59, pPrice:199,
+    sOrig:'', pOrig:'',
+    sPill:null, pPill:null,
+    sTotal:'', pTotal:'',
+    note:'Billed monthly. Switch to quarterly or annual to save.',
+    bestDeal:false, noContract:true
+  },
+  quarterly: {
+    sPrice:50, pPrice:169,
+    sOrig:'$59/mo', pOrig:'$199/mo',
+    sPill:'🎉 Save $27 every quarter', pPill:'🎉 Save $90 every quarter',
+    sTotal:'Billed as <span>$150 every 3 months</span>',
+    pTotal:'Billed as <span>$507 every 3 months</span>',
+    note:'🔥 Best value — save <span>$90/quarter on Pro</span> and <span>$27/quarter on Starter</span>',
+    bestDeal:true, noContract:false
+  },
+  annual: {
+    sPrice:49, pPrice:166,
+    sOrig:'$59/mo', pOrig:'$199/mo',
+    sPill:'🎉 Save $120 this year', pPill:'🎉 Save $396 this year',
+    sTotal:'Billed as <span>$588 once a year</span>',
+    pTotal:'Billed as <span>$1,992 once a year</span>',
+    note:'Billed annually — <span>$588/yr on Starter</span>, <span>$1,992/yr on Pro</span>',
+    bestDeal:false, noContract:false
+  }
+};
+
+let cur = 'quarterly';
+
+function anim(el, val) {
+  el.classList.remove('panim');
+  void el.offsetWidth;
+  el.textContent = val;
+  el.classList.add('panim');
+}
+
+function setBilling(type) {
+  if (cur === type) return;
+  cur = type;
+  ['monthly','quarterly','annual'].forEach(t => {
+    document.getElementById('btn-'+t).className = t===type ? 'tbtn active' : 'tbtn';
+  });
+  const d = data[type];
+  anim(document.getElementById('s-price'), d.sPrice);
+  anim(document.getElementById('p-price'), d.pPrice);
+  document.getElementById('s-orig').textContent = d.sOrig || '\u00a0';
+  document.getElementById('p-orig').textContent = d.pOrig || '\u00a0';
+  const sp = document.getElementById('s-pill'), pp = document.getElementById('p-pill');
+  if (d.sPill) { sp.textContent = d.sPill; sp.classList.add('show'); } else { sp.classList.remove('show'); }
+  if (d.pPill) { pp.textContent = d.pPill; pp.classList.add('show'); } else { pp.classList.remove('show'); }
+  document.getElementById('s-total').innerHTML = d.sTotal || '&nbsp;';
+  document.getElementById('p-total').innerHTML = d.pTotal || '&nbsp;';
+  document.getElementById('billing-note').innerHTML = d.note;
+  const bd = document.getElementById('badge-deal'), bp = document.getElementById('badge-popular');
+  if (d.bestDeal) { bd.classList.add('show'); bp.classList.add('hide'); }
+  else { bd.classList.remove('show'); bp.classList.remove('hide'); }
+
+  // No contracts messaging
+  const noContractItem = document.getElementById('val-no-contract');
+  const trialNotes = document.querySelectorAll('.trial-note');
+  if (d.noContract) {
+    noContractItem.style.display = 'flex';
+    trialNotes.forEach(el => el.textContent = 'No credit card required · Cancel anytime');
+  } else {
+    noContractItem.style.display = 'none';
+    const labels = { quarterly: 'Billed every 3 months', annual: 'Billed once per year' };
+    trialNotes.forEach(el => el.textContent = 'No credit card required · ' + labels[type]);
+  }
+}
+
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
